@@ -130,7 +130,7 @@ struct ZhucePage {
 
             //将数据发送到服务器进行保存
             //2.1创建请求对象
-            let httpRequest = http.createHttp();
+            const httpRequest: http.HttpRequest = http.createHttp();
             //2.2服务器的地址
             let u = "http://www.softeem.xin:9898/userInfo/register"
             try {
@@ -179,6 +179,8 @@ struct ZhucePage {
               promptAction.showToast({
                 message: "注册失败"
               })
+            } finally {
+              httpRequest.destroy();
             }
           })
       }.width("100%")
