@@ -34,7 +34,7 @@ export default struct aiPage {
     this.messageList.push(msgUser);
     //等待后台服务器回消息
     //创建请求对象
-    let httpRequest = http.createHttp();
+    const httpRequest: http.HttpRequest = http.createHttp();
     //服务器地址
     let u="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
     try {
@@ -62,6 +62,7 @@ export default struct aiPage {
     }catch (e) {
     }finally {
       this.isShow=false;
+      httpRequest.destroy();
     }
   }
 onPageShow(): void {
